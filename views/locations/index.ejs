@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+<div class="page-title-bar">
+  <h1>📍 Locations</h1>
+  <a href="/locations/new" class="btn btn-primary">+ New Location</a>
+</div>
+<div class="card-grid">
+  <% const typeIcon = { field:'🌾', barn:'🏚️', storage:'📦', greenhouse:'🌿', other:'📍' }; %>
+  <% locations.forEach(loc => { %>
+  <div class="cat-card">
+    <div class="cat-icon"><%= typeIcon[loc.type] || '📍' %></div>
+    <div class="cat-body">
+      <h3><a href="/locations/<%= loc.id %>"><%= loc.name %></a></h3>
+      <p><%= loc.description || '' %></p>
+      <span class="badge badge-type"><%= loc.type %></span>
+      <span class="badge"><%= loc.item_count %> items</span>
+    </div>
+    <div class="cat-actions">
+      <a href="/locations/<%= loc.id %>/edit" class="action-link">Edit</a>
+      <form method="POST" action="/locations/<%= loc.id %>?_method=DELETE" onsubmit="return confirm('Delete location? Items will lose their location.')">
+        <button type="submit" class="action-link action-delete">Delete</button>
+      </form>
+    </div>
+  </div>
+  <% }) %>
+</div>
+<%- include('../partials/footer') %>

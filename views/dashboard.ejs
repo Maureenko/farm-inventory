@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+
+<div class="page-hero">
+  <div class="hero-content">
+    <h1>Good morning, Farmer 👋</h1>
+    <p class="hero-sub">Here's what's happening on the farm today.</p>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon">📦</div>
+    <div class="stat-num"><%= stats.items %></div>
+    <div class="stat-label">Total Items</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">🏷️</div>
+    <div class="stat-num"><%= stats.categories %></div>
+    <div class="stat-label">Categories</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">📍</div>
+    <div class="stat-num"><%= stats.locations %></div>
+    <div class="stat-label">Locations</div>
+  </div>
+  <div class="stat-card <%= parseInt(stats.lowStock) > 0 ? 'stat-warn' : '' %>">
+    <div class="stat-icon">⚠️</div>
+    <div class="stat-num"><%= stats.lowStock %></div>
+    <div class="stat-label">Low Stock Alerts</div>
+  </div>
+  <div class="stat-card stat-value">
+    <div class="stat-icon">💰</div>
+    <div class="stat-num">Ksh <%= parseFloat(stats.totalValue).toLocaleString() %></div>
+    <div class="stat-label">Total Inventory Value</div>
+  </div>
+</div>
+
+<div class="section-header">
+  <h2>Recently Added</h2>
+  <a href="/items" class="link-all">View all →</a>
+</div>
+
+<div class="item-list">
+  <% recentItems.forEach(item => { %>
+  <a href="/items/<%= item.id %>" class="item-row">
+    <span class="item-icon"><%= item.category_icon || '📦' %></span>
+    <div class="item-info">
+      <strong><%= item.name %></strong>
+      <span class="item-cat"><%= item.category_name || 'Uncategorized' %></span>
+    </div>
+    <div class="item-qty <%= item.quantity <= item.reorder_threshold ? 'qty-low' : '' %>">
+      <%= item.quantity %> <%= item.unit %>
+    </div>
+  </a>
+  <% }) %>
+</div>
+
+<div class="quick-actions">
+  <a href="/items/new" class="btn btn-primary">+ New Item</a>
+  <a href="/categories/new" class="btn btn-secondary">+ New Category</a>
+  <a href="/locations/new" class="btn btn-secondary">+ New Location</a>
+  <a href="/items?low_stock=1" class="btn btn-warn">⚠️ View Low Stock</a>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,74 @@
+<%- include('../partials/header') %>
+
+<div class="page-title-bar">
+  <h1>📦 Inventory</h1>
+  <a href="/items/new" class="btn btn-primary">+ Add Item</a>
+</div>
+
+<form class="filter-bar" method="GET" action="/items">
+  <input type="text" name="search" placeholder="Search items..." value="<%= filters.search || '' %>">
+  <select name="category">
+    <option value="">All Categories</option>
+    <% categories.forEach(c => { %>
+      <option value="<%= c.id %>" <%= filters.category == c.id ? 'selected' : '' %>><%= c.icon %> <%= c.name %></option>
+    <% }) %>
+  </select>
+  <select name="location">
+    <option value="">All Locations</option>
+    <% locations.forEach(l => { %>
+      <option value="<%= l.id %>" <%= filters.location == l.id ? 'selected' : '' %>><%= l.name %></option>
+    <% }) %>
+  </select>
+  <label class="checkbox-label">
+    <input type="checkbox" name="low_stock" value="1" <%= filters.low_stock === '1' ? 'checked' : '' %>>
+    Low stock only
+  </label>
+  <button type="submit" class="btn btn-sm">Filter</button>
+  <a href="/items" class="btn btn-sm btn-ghost">Clear</a>
+</form>
+
+<% if (!items.length) { %>
+  <div class="empty-state">
+    <div class="empty-icon">🌱</div>
+    <p>No items found. <a href="/items/new">Add your first item</a>.</p>
+  </div>
+<% } else { %>
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Category</th>
+        <th>Location</th>
+        <th>Quantity</th>
+        <th>Unit Price</th>
+        <th>Value</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+    <% items.forEach(item => { %>
+      <tr class="<%= item.quantity <= item.reorder_threshold ? 'row-warn' : '' %>">
+        <td>
+          <a href="/items/<%= item.id %>" class="item-link"><%= item.name %></a>
+          <% if (item.quantity <= item.reorder_threshold) { %><span class="badge badge-warn">Low</span><% } %>
+        </td>
+        <td><%= item.category_icon || '' %> <%= item.category_name || '—' %></td>
+        <td><%= item.location_name || '—' %></td>
+        <td><strong><%= item.quantity %></strong> <%= item.unit %></td>
+        <td>Ksh <%= parseFloat(item.unit_price || 0).toFixed(2) %></td>
+        <td>Ksh <%= (item.quantity * item.unit_price).toFixed(2) %></td>
+        <td class="actions">
+          <a href="/items/<%= item.id %>/edit" class="action-link">Edit</a>
+          <form method="POST" action="/items/<%= item.id %>?_method=DELETE" onsubmit="return confirm('Delete this item?')">
+            <button type="submit" class="action-link action-delete">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+
+<%- include('../partials/footer') %>

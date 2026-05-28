@@ -1,0 +1,25 @@
+{
+  "name": "farm-inventory",
+  "version": "1.0.0",
+  "description": "A full-stack inventory app for managing farm items, categories, and locations, built with **Express**, **PostgreSQL**, and **EJS**.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "db:init": "node db/init.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "ejs": "^6.0.1",
+    "express": "^4.22.2",
+    "express-async-errors": "^3.1.1",
+    "method-override": "^3.0.0",
+    "pg": "^8.21.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

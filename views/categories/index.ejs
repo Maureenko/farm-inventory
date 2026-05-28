@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+
+<div class="page-title-bar">
+  <h1>🏷️ Categories</h1>
+  <a href="/categories/new" class="btn btn-primary">+ New Category</a>
+</div>
+
+<div class="card-grid">
+  <% categories.forEach(cat => { %>
+  <div class="cat-card">
+    <div class="cat-icon"><%= cat.icon %></div>
+    <div class="cat-body">
+      <h3><a href="/categories/<%= cat.id %>"><%= cat.name %></a></h3>
+      <p><%= cat.description || '' %></p>
+      <span class="badge"><%= cat.item_count %> items</span>
+    </div>
+    <div class="cat-actions">
+      <a href="/categories/<%= cat.id %>/edit" class="action-link">Edit</a>
+      <form method="POST" action="/categories/<%= cat.id %>?_method=DELETE" onsubmit="return confirm('Delete category? Items will become uncategorized.')">
+        <button type="submit" class="action-link action-delete">Delete</button>
+      </form>
+    </div>
+  </div>
+  <% }) %>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+<div class="breadcrumb"><a href="/locations">Locations</a> → <%= location ? 'Edit' : 'New' %></div>
+<h1><%= title %></h1>
+<form method="POST" action="<%= action %>" class="form-card">
+  <div class="form-group">
+    <label>Location Name *</label>
+    <input type="text" name="name" required value="<%= location ? location.name : '' %>">
+  </div>
+  <div class="form-group">
+    <label>Type</label>
+    <select name="type">
+      <% ['field','barn','storage','greenhouse','other'].forEach(t => { %>
+        <option value="<%= t %>" <%= location && location.type === t ? 'selected' : '' %>><%= t.charAt(0).toUpperCase() + t.slice(1) %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="form-group">
+    <label>Description</label>
+    <textarea name="description" rows="3"><%= location ? location.description || '' : '' %></textarea>
+  </div>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary"><%= location ? 'Save' : 'Create' %></button>
+    <a href="<%= location ? '/locations/' + location.id : '/locations' %>" class="btn btn-ghost">Cancel</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

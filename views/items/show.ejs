@@ -1,0 +1,65 @@
+<%- include('../partials/header') %>
+
+<div class="breadcrumb"><a href="/items">Inventory</a> → <%= item.name %></div>
+
+<div class="detail-header">
+  <div>
+    <h1><%= item.category_icon || '📦' %> <%= item.name %></h1>
+    <% if (item.description) { %><p class="detail-desc"><%= item.description %></p><% } %>
+  </div>
+  <div class="detail-actions">
+    <a href="/items/<%= item.id %>/edit" class="btn btn-secondary">✏️ Edit</a>
+    <form method="POST" action="/items/<%= item.id %>?_method=DELETE" onsubmit="return confirm('Permanently delete this item?')">
+      <button type="submit" class="btn btn-danger">🗑 Delete</button>
+    </form>
+  </div>
+</div>
+
+<div class="detail-grid">
+  <div class="detail-card">
+    <h3>Stock</h3>
+    <div class="big-stat <%= item.quantity <= item.reorder_threshold ? 'stat-low' : '' %>">
+      <%= item.quantity %> <span class="unit"><%= item.unit %></span>
+    </div>
+    <% if (item.quantity <= item.reorder_threshold) { %>
+      <div class="alert alert-warn">⚠️ Below reorder threshold (<%= item.reorder_threshold %> <%= item.unit %>)</div>
+    <% } %>
+  </div>
+
+  <div class="detail-card">
+    <h3>Value</h3>
+    <div class="big-stat">Ksh <%= (item.quantity * (item.unit_price || 0)).toFixed(2) %></div>
+    <div class="sub-stat">Ksh <%= parseFloat(item.unit_price || 0).toFixed(2) %> per <%= item.unit %></div>
+  </div>
+
+  <div class="detail-card">
+    <h3>Details</h3>
+    <dl class="detail-list">
+      <dt>Category</dt>
+      <dd><% if (item.category_name) { %><a href="/categories/<%= item.category_id %>"><%= item.category_icon %> <%= item.category_name %></a><% } else { %>—<% } %></dd>
+      <dt>Location</dt>
+      <dd><% if (item.location_name) { %><a href="/locations/<%= item.location_id %>"><%= item.location_name %></a> <span class="badge"><%= item.location_type %></span><% } else { %>—<% } %></dd>
+      <dt>Supplier</dt>
+      <dd>
+        <% if (item.supplier_name) { %>
+          <%= item.supplier_name %>
+          <% if (item.contact_email) { %><br><a href="mailto:<%= item.contact_email %>"><%= item.contact_email %></a><% } %>
+          <% if (item.contact_phone) { %><br><%= item.contact_phone %><% } %>
+        <% } else { %>—<% } %>
+      </dd>
+      <dt>Reorder At</dt>
+      <dd><%= item.reorder_threshold %> <%= item.unit %></dd>
+      <dt>Last Updated</dt>
+      <dd><%= new Date(item.updated_at).toLocaleDateString() %></dd>
+    </dl>
+  </div>
+
+  <% if (item.notes) { %>
+  <div class="detail-card">
+    <h3>📝 Notes</h3>
+    <p><%= item.notes %></p>
+  </div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+
+<div class="breadcrumb"><a href="/categories">Categories</a> → <%= category.name %></div>
+
+<div class="detail-header">
+  <div>
+    <h1><%= category.icon %> <%= category.name %></h1>
+    <% if (category.description) { %><p class="detail-desc"><%= category.description %></p><% } %>
+  </div>
+  <div class="detail-actions">
+    <a href="/categories/<%= category.id %>/edit" class="btn btn-secondary">✏️ Edit</a>
+    <form method="POST" action="/categories/<%= category.id %>?_method=DELETE" onsubmit="return confirm('Delete this category? Items will become uncategorized.')">
+      <button type="submit" class="btn btn-danger">🗑 Delete</button>
+    </form>
+  </div>
+</div>
+
+<h2><%= items.length %> Item<%= items.length !== 1 ? 's' : '' %> in this Category</h2>
+
+<% if (!items.length) { %>
+  <div class="empty-state">
+    <p>No items in this category yet. <a href="/items/new">Add one</a>.</p>
+  </div>
+<% } else { %>
+<div class="item-list">
+  <% items.forEach(item => { %>
+  <a href="/items/<%= item.id %>" class="item-row">
+    <span class="item-icon">📦</span>
+    <div class="item-info">
+      <strong><%= item.name %></strong>
+      <span class="item-cat"><%= item.location_name || 'No location' %></span>
+    </div>
+    <div class="item-qty <%= item.quantity <= item.reorder_threshold ? 'qty-low' : '' %>">
+      <%= item.quantity %> <%= item.unit %>
+    </div>
+  </a>
+  <% }) %>
+</div>
+<% } %>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,80 @@
+<%- include('../partials/header') %>
+
+<div class="breadcrumb"><a href="/items">Inventory</a> → <%= item ? 'Edit' : 'New Item' %></div>
+<h1><%= title %></h1>
+
+<form method="POST" action="<%= action %>" class="form-card">
+  <div class="form-grid">
+    <div class="form-group full-width">
+      <label>Item Name *</label>
+      <input type="text" name="name" required value="<%= item ? item.name : '' %>" placeholder="e.g. Corn Seed (Pioneer P1197)">
+    </div>
+
+    <div class="form-group full-width">
+      <label>Description</label>
+      <textarea name="description" rows="3" placeholder="Optional description..."><%= item ? item.description || '' : '' %></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Quantity *</label>
+      <input type="number" name="quantity" step="0.01" min="0" required value="<%= item ? item.quantity : 0 %>">
+    </div>
+
+    <div class="form-group">
+      <label>Unit</label>
+      <input type="text" name="unit" value="<%= item ? item.unit : 'units' %>" placeholder="e.g. lbs, bales, head, gallons">
+    </div>
+
+    <div class="form-group">
+      <label>Unit Price (Ksh)</label>
+      <input type="number" name="unit_price" step="0.01" min="0" value="<%= item ? item.unit_price : 0 %>">
+    </div>
+
+    <div class="form-group">
+      <label>Reorder Threshold</label>
+      <input type="number" name="reorder_threshold" step="0.01" min="0" value="<%= item ? item.reorder_threshold : 10 %>">
+    </div>
+
+    <div class="form-group">
+      <label>Category</label>
+      <select name="category_id">
+        <option value="">— No Category —</option>
+        <% categories.forEach(c => { %>
+          <option value="<%= c.id %>" <%= item && item.category_id == c.id ? 'selected' : '' %>><%= c.icon %> <%= c.name %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Location</label>
+      <select name="location_id">
+        <option value="">— No Location —</option>
+        <% locations.forEach(l => { %>
+          <option value="<%= l.id %>" <%= item && item.location_id == l.id ? 'selected' : '' %>><%= l.name %> (<%= l.type %>)</option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Supplier</label>
+      <select name="supplier_id">
+        <option value="">— No Supplier —</option>
+        <% suppliers.forEach(s => { %>
+          <option value="<%= s.id %>" <%= item && item.supplier_id == s.id ? 'selected' : '' %>><%= s.name %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="form-group full-width">
+      <label>Notes</label>
+      <textarea name="notes" rows="3" placeholder="Any notes, care instructions, etc."><%= item ? item.notes || '' : '' %></textarea>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary"><%= item ? 'Save Changes' : 'Add Item' %></button>
+    <a href="<%= item ? '/items/' + item.id : '/items' %>" class="btn btn-ghost">Cancel</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>
